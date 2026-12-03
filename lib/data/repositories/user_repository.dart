@@ -1,4 +1,4 @@
-import '../services/user_service.dart';
+import 'package:tp2/data/services/interfaces/user_service.dart';
 
 class UserRepository {
   final UserService _service;

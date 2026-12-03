@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../view_models/login_view_model.dart';
+import 'home_view.dart';
 
 class LoginView extends StatefulWidget {
   const LoginView({super.key});
@@ -80,12 +81,4 @@ class _LoginViewState extends State<LoginView> {
   }
 }
 
-// Temporary stub, replaced in step 2
-class HomeView extends StatelessWidget {
-  final String login;
-  const HomeView({super.key, required this.login});
 
-  @override
-  Widget build(BuildContext context) =>
-      Scaffold(body: Center(child: Text('Connecté : $login')));
-}

@@ -1,6 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-import 'user_service.dart';
+import 'package:tp2/data/services/interfaces/user_service.dart';
 
 class FirestoreUserService implements UserService {
   final FirebaseFirestore _db;
