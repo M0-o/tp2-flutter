@@ -6,4 +6,5 @@ class ClothesRepository {
   ClothesRepository(this._service);
 
   Future<List<Clothing>> getAll() => _service.getAll();
+  Future<Clothing> add(Clothing item) => _service.add(item);
 }

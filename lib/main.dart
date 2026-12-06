@@ -1,13 +1,18 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:tp2/data/repositories/cart_repository.dart';
 import 'package:tp2/data/repositories/clothes_repository.dart';
+import 'package:tp2/data/repositories/clothing_classifier_repository.dart';
 import 'package:tp2/data/services/implementations/firestore_cart_service.dart';
 import 'package:tp2/data/services/implementations/firestore_clothes_service.dart';
+import 'package:tp2/data/services/implementations/gemini_clothing_classifier.dart';
 import 'package:tp2/data/services/interfaces/cart_service.dart';
 import 'package:tp2/data/services/interfaces/clothes_service.dart';
+import 'package:tp2/data/services/interfaces/clothing_classifier.dart';
 
 import 'data/repositories/user_repository.dart';
 import 'data/services/implementations/firestore_user_service.dart';
@@ -19,6 +24,18 @@ import 'ui/views/login_view.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  try {
+    await FirebaseAppCheck.instance.activate(
+      providerWeb: kDebugMode
+          ? WebDebugProvider()
+          : ReCaptchaV3Provider(
+              const String.fromEnvironment('RECAPTCHA_SITE_KEY'),
+            ),
+    );
+  } catch (e) {
+    // Keep the rest of the app usable; AI calls will surface the error.
+    debugPrint('App Check activation failed: $e');
+  }
 
   runApp(
     MultiProvider(
@@ -37,6 +54,11 @@ Future<void> main() async {
         ),
         Provider<ClothesRepository>(
           create: (ctx) => ClothesRepository(ctx.read<ClothesService>()),
+        ),
+        Provider<ClothingClassifier>(create: (_) => GeminiClothingClassifier()),
+        Provider<ClothingClassifierRepository>(
+          create: (ctx) =>
+              ClothingClassifierRepository(ctx.read<ClothingClassifier>()),
         ),
         Provider<CartService>(
           create: (ctx) => FirestoreCartService(ctx.read<FirebaseFirestore>()),

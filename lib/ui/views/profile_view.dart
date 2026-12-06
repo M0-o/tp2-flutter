@@ -4,7 +4,9 @@ import 'package:provider/provider.dart';
 import 'package:tp2/ui/views/login_screen.dart';
 
 import '../../data/models/app_user.dart';
+import '../view_models/clothes_view_models.dart';
 import '../view_models/profile_view_model.dart';
+import 'add_clothing_view.dart';
 
 /// Gate: shows a spinner or an error until the user is loaded.
 class ProfileView extends StatelessWidget {
@@ -60,6 +62,18 @@ class _ProfileFormState extends State<_ProfileForm> {
     messenger.showSnackBar(
       SnackBar(content: Text(ok ? 'Profil enregistré' : 'Erreur, réessayez')),
     );
+  }
+
+  Future<void> _onAddClothing() async {
+    final clothesVm = context.read<ClothesViewModel>();
+    final saved = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(builder: (_) => const AddClothingView()),
+    );
+    if (!mounted) return;
+    if (saved == true) {
+      await clothesVm.load();
+    }
   }
 
   void _onLogout() {
@@ -133,6 +147,14 @@ class _ProfileFormState extends State<_ProfileForm> {
             formatters: [FilteringTextInputFormatter.digitsOnly],
           ),
           _field('Ville', _city),
+          const SizedBox(height: 8),
+          Center(
+            child: ElevatedButton.icon(
+              onPressed: _onAddClothing,
+              icon: const Icon(Icons.add),
+              label: const Text('Ajouter un vêtement'),
+            ),
+          ),
           const SizedBox(height: 8),
           Center(
             child: ElevatedButton(

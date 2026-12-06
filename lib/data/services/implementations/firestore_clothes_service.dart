@@ -12,4 +12,19 @@ class FirestoreClothesService implements ClothesService {
     final snap = await _db.collection('clothes').get();
     return snap.docs.map((d) => Clothing.fromMap(d.id, d.data())).toList();
   }
+
+  @override
+  Future<Clothing> add(Clothing item) async {
+    final ref = _db.collection('clothes').doc();
+    await ref.set(item.toMap());
+    return Clothing(
+      id: ref.id,
+      title: item.title,
+      category: item.category,
+      size: item.size,
+      brand: item.brand,
+      imageUrl: item.imageUrl,
+      price: item.price,
+    );
+  }
 }

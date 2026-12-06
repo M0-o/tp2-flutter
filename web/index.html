@@ -53,6 +53,14 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
+  <script>
+    // Local development only: prints an App Check debug token in the console.
+    // Register it in Firebase Console > App Check > Manage debug tokens.
+    const host = self.location.hostname;
+    if (host === 'localhost' || host === '127.0.0.1') {
+      self.FIREBASE_APPCHECK_DEBUG_TOKEN = true;
+    }
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
