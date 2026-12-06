@@ -2,8 +2,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:tp2/data/repositories/cart_repository.dart';
 import 'package:tp2/data/repositories/clothes_repository.dart';
+import 'package:tp2/data/repositories/user_repository.dart';
 import 'package:tp2/ui/view_models/cart_view_model.dart';
 import 'package:tp2/ui/view_models/clothes_view_models.dart';
+import 'package:tp2/ui/view_models/profile_view_model.dart';
+import 'package:tp2/ui/views/cart_view.dart';
+import 'package:tp2/ui/views/profile_view.dart';
 
 
 import 'buy_view.dart';
@@ -31,18 +35,23 @@ class _HomeViewState extends State<HomeView> {
         ),
         ChangeNotifierProvider(
           create: (ctx) =>
-              CartViewModel(ctx.read<CartRepository>(), widget.login),
+              CartViewModel(ctx.read<CartRepository>(), widget.login)..load(),
+        ),
+        ChangeNotifierProvider(
+          create: (ctx) =>
+              ProfileViewModel(ctx.read<UserRepository>(), widget.login)
+                ..load(),
         ),
       ],
       child: Scaffold(
-        appBar: AppBar(title: Text(_titles[_index])),
+        appBar: _index == 2 ? null : AppBar(title: Text(_titles[_index])),
         // IndexedStack keeps every tab alive, so switching doesn't reload
         body: IndexedStack(
           index: _index,
           children: const [
             BuyView(),
-            Center(child: Text('Panier: step 3')),
-            Center(child: Text('Profil: step 4')),
+            CartView(),
+            ProfileView()
           ],
         ),
         bottomNavigationBar: BottomNavigationBar(
