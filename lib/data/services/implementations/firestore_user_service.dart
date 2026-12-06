@@ -8,7 +8,7 @@ class FirestoreUserService implements UserService {
   FirestoreUserService(this._db);
 
   CollectionReference<Map<String, dynamic>> get _users =>
-      _db.collection('users');
+      _db.collection('Users');
 
   @override
   Future<bool> login(String login, String password) async {

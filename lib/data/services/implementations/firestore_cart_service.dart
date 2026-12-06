@@ -2,13 +2,12 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:tp2/data/models/clothing.dart';
 import 'package:tp2/data/services/interfaces/cart_service.dart';
 
-
 class FirestoreCartService implements CartService {
   final FirebaseFirestore _db;
   FirestoreCartService(this._db);
 
   CollectionReference<Map<String, dynamic>> _cart(String login) =>
-      _db.collection('users').doc(login).collection('cart');
+      _db.collection('Users').doc(login).collection('cart');
 
   @override
   Future<List<Clothing>> getAll(String login) async {

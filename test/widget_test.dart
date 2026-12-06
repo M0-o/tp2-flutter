@@ -1,30 +1,59 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
-
-import 'package:tp2/main.dart';
+import 'package:tp2/data/models/app_user.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  group('AppUser.fromMap', () {
+    test('reads a birthday stored as a Firestore Timestamp', () {
+      final user = AppUser.fromMap('user1', {
+        'password': 'secret',
+        'birthday': Timestamp.fromDate(DateTime(1990, 5, 14)),
+        'address': '1 rue de Paris',
+        'postalCode': 75001,
+        'city': 'Paris',
+      });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+      expect(user.birthday, '1990-05-14');
+      expect(user.postalCode, '75001');
+      expect(user.login, 'user1');
+    });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    test('reads a birthday stored as a DateTime', () {
+      final user = AppUser.fromMap('user1', {'birthday': DateTime(2001, 1, 2)});
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+      expect(user.birthday, '2001-01-02');
+    });
+
+    test('keeps a birthday stored as a String', () {
+      final user = AppUser.fromMap('user1', {'birthday': '14/05/1990'});
+
+      expect(user.birthday, '14/05/1990');
+    });
+
+    test('defaults missing fields to empty strings', () {
+      final user = AppUser.fromMap('user1', {});
+
+      expect(user.password, '');
+      expect(user.birthday, '');
+      expect(user.address, '');
+      expect(user.postalCode, '');
+      expect(user.city, '');
+    });
+  });
+
+  group('AppUser.toMap', () {
+    test('omits the login because it is the document id', () {
+      const user = AppUser(
+        login: 'user1',
+        password: 'secret',
+        birthday: '1990-05-14',
+        address: '1 rue de Paris',
+        postalCode: '75001',
+        city: 'Paris',
+      );
+
+      expect(user.toMap().containsKey('login'), isFalse);
+      expect(user.toMap()['birthday'], '1990-05-14');
+    });
   });
 }

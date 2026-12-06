@@ -8,7 +8,7 @@ import 'package:tp2/data/services/implementations/firestore_cart_service.dart';
 import 'package:tp2/data/services/implementations/firestore_clothes_service.dart';
 import 'package:tp2/data/services/interfaces/cart_service.dart';
 import 'package:tp2/data/services/interfaces/clothes_service.dart';
-import 'package:tp2/ui/view_models/profile_view_model.dart';
+
 import 'data/repositories/user_repository.dart';
 import 'data/services/implementations/firestore_user_service.dart';
 import 'data/services/interfaces/user_service.dart';
@@ -44,7 +44,6 @@ Future<void> main() async {
         Provider<CartRepository>(
           create: (ctx) => CartRepository(ctx.read<CartService>()),
         ),
-        
       ],
       child: const MyApp(),
     ),
@@ -59,7 +58,6 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'MIAGED',
       theme: ThemeData(
-        
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
         useMaterial3: true,
         appBarTheme: const AppBarTheme(
@@ -72,9 +70,7 @@ class MyApp extends StatelessWidget {
       home: ChangeNotifierProvider(
         create: (ctx) => LoginViewModel(ctx.read<UserRepository>()),
         child: const LoginView(),
-        
       ),
     );
   }
 }
-
